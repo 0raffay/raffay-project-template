@@ -32,7 +32,7 @@ apps/web/
 │   │   ├── _auth.tsx                auth layout (centered card); redirects signed-in users to the app
 │   │   ├── _auth/                   /login, /signup, /forgot-password, /reset-password
 │   │   ├── _app.tsx                 app shell (sidebar + top bar); beforeLoad: require auth
-│   │   ├── _app/                    /app/... product pages
+│   │   ├── _app/                    product pages: /dashboard, /leads, /settings/… (no URL prefix)
 │   │   └── _public/                 (optional) no-login product pages, e.g. /b/$businessSlug booking page
 │   │
 │   ├── features/                one folder per business feature (see §2)
@@ -43,11 +43,12 @@ apps/web/
 │   ├── components/
 │   │   ├── ui/                      shadcn/ui primitives (owned code; see design-implementation.md)
 │   │   ├── shared/                  components reused by 2+ features (data-table, empty-state, page-header…)
+│   │   ├── form/                    TanStack Form app hook + field components (see libraries/tanstack-form.md)
 │   │   └── layout/                  app-sidebar, top-bar, marketing-nav, marketing-footer, logo, user-menu
 │   │
 │   ├── hooks/                   cross-feature hooks (use-theme, use-debounce, use-media-query…)
 │   ├── lib/
-│   │   ├── api/                     client.ts (THE axios instance + interceptors), api-error.ts, refresh.ts
+│   │   ├── api/                     client.ts (THE axios instance), auth-token.ts, refresh.ts, api-error.ts, error-messages.ts
 │   │   ├── query-client.ts          QueryClient defaults
 │   │   ├── utils.ts                 cn() and tiny helpers
 │   │   ├── format.ts                dates, money, numbers (locale-aware)
@@ -110,10 +111,11 @@ A route file only wires things together:
 ```tsx
 // src/routes/_app/leads/index.tsx
 export const Route = createFileRoute('/_app/leads/')({
-  validateSearch: leadsSearchSchema,                       // from contracts or feature
+  validateSearch: leadListQuerySchema,                     // from contracts
+  loaderDeps: ({ search }) => search,
   loader: ({ context, deps }) =>
-    context.queryClient.ensureQueryData(leadsListQuery(deps)),
-  component: LeadsListPage,                                // from features/leads/pages
+    context.queryClient.ensureQueryData(leadListOptions(deps)),
+  component: LeadsPage,                                    // from features/leads/pages
 });
 ```
 
