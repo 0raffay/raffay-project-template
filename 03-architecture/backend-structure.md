@@ -178,6 +178,7 @@ features ──► providers ──► infrastructure ──► config ──►
 | Rule | Limit |
 |---|---|
 | Function length | 80 lines |
+| File length | 400 lines |
 | Cyclomatic complexity | 15 |
 | Nesting depth | 4 |
 | Parameters | 4 (use an options object) |

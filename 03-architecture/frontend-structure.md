@@ -167,6 +167,7 @@ export const Route = createFileRoute('/_app/leads/')({
 | Rule | Limit |
 |---|---|
 | Function / component length | 110 lines |
+| File length | 300 lines |
 | Cyclomatic complexity | 20 |
 | Nesting depth | 4 |
 | Parameters / props objects | 4 params (props are one object) |
