@@ -141,7 +141,7 @@ Swagger at `/api/docs` lists the auth and org endpoints.
 1. `pnpm create vite apps/web --template react-ts`, then reshape to `frontend-structure.md` (remove demo
    files, add `env.ts`, folders).
 2. **Install:** `@tanstack/react-router` + `@tanstack/router-plugin`, `@tanstack/react-query` (+ devtools),
-   `@tanstack/react-form`, `axios`, `tailwindcss` + `@tailwindcss/vite`, `motion`, `lucide-react`,
+   `@tanstack/react-form`, `@tanstack/react-table`, `axios`, `tailwindcss` + `@tailwindcss/vite`, `motion`, `lucide-react`,
    `sonner`, `date-fns`, `socket.io-client`, `@<project>/contracts` (`workspace:*`). Dev: `vitest`,
    `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`, `jsdom`, `msw`,
    `@playwright/test`.

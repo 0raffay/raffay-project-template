@@ -102,6 +102,8 @@ Full layout: `03-architecture/monorepo-structure.md`.
 | Icons | `lucide-react` | `DESIGN.md` (from `05-design/DESIGN.template.md`) |
 | Toasts | `sonner` (through shadcn) | `06-libraries/shadcn-ui.md` |
 | Realtime | `socket.io-client` | `06-libraries/websockets.md` |
+| Tables | `@tanstack/react-table` (behind the shared `DataTable`) | `06-libraries/shadcn-ui.md` |
+| Charts | `recharts` through the shadcn `Chart` component (only when the specs need charts) | `06-libraries/shadcn-ui.md` |
 | Dates | `date-fns` | |
 
 ### State rules (decided)
