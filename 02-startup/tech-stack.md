@@ -59,7 +59,7 @@ Full layout: `03-architecture/monorepo-structure.md`.
 | Migrations | ORM-native migrations, **never** `synchronize: true` outside throwaway tests | ORM guide |
 | Validation | `nestjs-zod` (`createZodDto` + global `ZodValidationPipe`) using schemas from `packages/contracts` | `06-libraries/zod.md` |
 | API docs | `@nestjs/swagger`, with DTOs generated from Zod schemas through `nestjs-zod` | `06-libraries/swagger.md` |
-| Auth | `@nestjs/passport` + `passport-jwt`, `argon2` for password hashing | `03-architecture/auth-security.md` |
+| Auth | `@nestjs/passport` + `passport-jwt` + `passport-google-oauth20`, `argon2` (passwords), `otplib` (TOTP 2FA), `providers/sms` for phone OTP | `03-architecture/auth-security.md` |
 | Rate limiting | `@nestjs/throttler` | `03-architecture/auth-security.md` |
 | Security headers | `helmet`, plus CORS limited to the known web origin | `03-architecture/auth-security.md` |
 | Jobs / queues | `bullmq` + `@nestjs/bullmq` (Redis) | `06-libraries/bullmq.md` |
@@ -75,7 +75,9 @@ Full layout: `03-architecture/monorepo-structure.md`.
 - **Refresh token:** long-lived and opaque, sent as an **httpOnly, Secure, SameSite=Lax cookie**.
   Rotated on every refresh. Stored **hashed** in the database, so it can be revoked (logout, logout from all devices, a password change).
 - Reuse of an already-rotated refresh token revokes that user's whole token family.
+- Sign-in methods: email + password, Google, phone OTP, magic link (each can be switched off). Hard email verification. 2FA required for platform roles.
 - Roles and permissions come from `01-business/roles-permissions` and are enforced with NestJS guards.
+- Full mechanism: `03-architecture/auth-security.md`.
 
 ### File storage rule (decided)
 - `STORAGE_DRIVER=local` (the default in development) writes to `./storage` on disk. No S3 or MinIO needed.
