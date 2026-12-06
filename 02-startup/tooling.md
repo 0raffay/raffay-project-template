@@ -101,8 +101,8 @@ assertions. Nothing else is relaxed.
 
 | Hook | Runs |
 |---|---|
-| `.husky/pre-commit` | `pnpm lint-staged` then `node scripts/check-docs-staged.mjs` |
-| `.husky/commit-msg` | `pnpm commitlint --edit "$1"` |
+| `.husky/pre-commit` | `pnpm lint-staged` |
+| `.husky/commit-msg` | `pnpm commitlint --edit "$1"` then `node scripts/check-docs-staged.mjs "$1"` (it reads the message for `[docs: none]`) |
 
 `commitlint.config.mjs`: `@commitlint/config-conventional`, `scope-enum` = feature slugs (read from
 `packages/contracts/src/*` folders) + fixed areas (`api`, `web`, `contracts`, `auth`, `deps`, `design`,
@@ -121,7 +121,7 @@ Plain Node ESM, no build step, no dependencies beyond the root dev deps. Each pr
 |---|---|---|
 | `check-structure.mjs` | `pnpm check:structure` | folders and file suffixes match `backend-structure.md` / `frontend-structure.md` / `monorepo-structure.md`; feature slug exists in all four places |
 | `check-docs.mjs` | `pnpm check:docs` | every feature has `feature-plan.md` + `database-schema.md`; §7 tables match the code (endpoints, jobs, env vars, pages, permissions) |
-| `check-docs-staged.mjs` | pre-commit | staged feature/migration/env changes come with doc changes or `[docs: none]` |
+| `check-docs-staged.mjs` | commit-msg hook | staged feature/migration/env changes come with doc changes or `[docs: none]` |
 | `new-feature.mjs` | `pnpm new:feature <slug> [--api] [--web]` | scaffolds contracts, api, web and docs from `scripts/templates/feature/` |
 | `design-tokens.mjs` | `pnpm design:tokens` | `DESIGN.md` YAML → `apps/web/src/styles/theme.css`; fails on missing tokens or AA contrast failures |
 | `agent-post-edit.mjs` | Claude Code hook | after an agent edits a file: lint that file, check structure and docs for its feature, print what's missing |

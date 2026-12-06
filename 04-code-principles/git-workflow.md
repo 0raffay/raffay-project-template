@@ -67,8 +67,8 @@ agents).
 ### Hooks (husky)
 | Hook | Runs |
 |---|---|
-| `pre-commit` | `lint-staged` (ESLint `--fix` + Prettier on staged files) and `check-docs-staged` |
-| `commit-msg` | `commitlint` |
+| `pre-commit` | `lint-staged` (ESLint `--fix` + Prettier on staged files) |
+| `commit-msg` | `commitlint`, then `check-docs-staged` (staged code changes need staged doc changes or `[docs: none]`) |
 
 **Never skip hooks** (`--no-verify`). If a hook fails, fix the cause.
 

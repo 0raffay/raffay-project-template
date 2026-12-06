@@ -52,7 +52,7 @@ apps/api/
 │   │
 │   └── common/                  shared, framework-level pieces used by many features
 │       ├── auth/                    jwt-auth.guard.ts, permission.guard.ts, public.decorator.ts,
-│       │                            require-permission.decorator.ts, current-user.decorator.ts,
+│       │                            require-permission.decorator.ts, no-org.decorator.ts, current-user.decorator.ts,
 │       │                            current-access.decorator.ts (membership + scope), see roles-permissions.md
 │       ├── errors/                  app-error.ts, all-exceptions.filter.ts (error codes come from contracts)
 │       ├── interceptors/

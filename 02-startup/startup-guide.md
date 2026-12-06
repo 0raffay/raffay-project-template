@@ -172,7 +172,7 @@ in the browser; `pnpm test` and `pnpm test:e2e` pass.
   library-only front matter keys, keep `read-when`). Copy the 06-libraries guides for libraries in use.
 - `docs/implementation/<slug>/` for each foundation feature: `feature-plan.md` (Plan marked "foundation,
   pre-approved", As built §7 filled) and `database-schema.md`.
-- `CLAUDE.md` (root), `apps/api/CLAUDE.md`, `apps/web/CLAUDE.md` from `07-ai-agents/`.
+- `CLAUDE.md`, `apps/api/CLAUDE.md`, `apps/web/CLAUDE.md` from `07-ai-agents/CLAUDE.{root,api,web}.template.md` (fill the placeholders, drop the front matter and comments).
 - `README.md` from `08-docs/project-README.template.md`. `CHANGELOG.md` from its template.
 
 **Commit:** `docs: add product, guideline and implementation docs`
@@ -183,7 +183,7 @@ in the browser; `pnpm test` and `pnpm test:e2e` pass.
 
 - `scripts/`: `check-structure`, `check-docs`, `check-docs-staged`, `new-feature` (+ `templates/feature/`),
   `design-tokens`, `agent-post-edit` (`tooling.md` §5).
-- Add the docs check to `.husky/pre-commit`. `.claude/settings.json` registers `agent-post-edit` as a
+- Add the docs check to `.husky/commit-msg`. `.claude/settings.json` registers `agent-post-edit` as a
   PostToolUse hook on Edit/Write.
 - `.github/workflows/ci.yml` (`tooling.md` §7), `.github/pull_request_template.md` (`git-workflow.md` §3),
   Renovate config.

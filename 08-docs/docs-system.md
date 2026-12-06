@@ -9,7 +9,7 @@ read-when: starting a feature, changing behavior, or finishing any task
 # Docs System
 
 The project's docs are part of the code. **A change isn't done until the docs that describe it are
-true.** `pnpm check:docs`, the pre-commit hook and the Claude Code post-edit hook enforce this.
+true.** `pnpm check:docs`, the commit hook and the Claude Code post-edit hook enforce this.
 
 ---
 
@@ -116,7 +116,7 @@ Fails when:
 - a route file under `apps/web/src/routes/_app|_public` is missing from some feature's §7 Pages;
 - `feature-plan.md` still contains `<placeholder>` text while its Status is `Approved` or later.
 
-### Pre-commit hook (husky + `scripts/check-docs-staged.mjs`)
+### Commit hook (husky `commit-msg` + `scripts/check-docs-staged.mjs`)
 Refuses a commit that changes files inside `features/<slug>/` (either app), `migrations/` or `env.ts`
 without also staging a file in the matching `docs/implementation/<slug>/` (or `.env.example`). If the
 change really needs no doc update (pure refactor, test-only), include `[docs: none]` in the commit
