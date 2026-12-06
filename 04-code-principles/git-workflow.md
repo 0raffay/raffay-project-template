@@ -104,7 +104,7 @@ agents).
 - **Semantic versioning** with git tags: `v1.4.0`. Tags are made from `main`.
 - Commit types decide the bump: `feat` → minor, `fix`/`perf` → patch, `BREAKING CHANGE` → major (pre-1.0:
   minor).
-- `CHANGELOG.md` is generated from commits at release time (grouped by type, user-facing wording) and
+- `CHANGELOG.md` is drafted from commits at release time with `pnpm release:notes` (git-cliff), rewritten in user-facing wording and
   reviewed by a person. Template: `08-docs/CHANGELOG.template.md`.
 - Pushing a tag `v*` runs the production deploy workflow (`09-deployment/`). The git SHA is baked in as
   `APP_VERSION` (logs, error tracking).

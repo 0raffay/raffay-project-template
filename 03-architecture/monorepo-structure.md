@@ -46,7 +46,8 @@ fails the build when the layout drifts.
 ├── .nvmrc                   Node Active LTS
 ├── .editorconfig, .gitattributes, .gitignore, .prettierrc, .prettierignore
 ├── .vscode/                 recommended extensions + workspace settings
-└── commitlint.config.mjs
+├── commitlint.config.mjs
+└── cliff.toml               changelog generation config (git-cliff)
 ```
 
 Not allowed at the root: app source code, extra `src/` folders, loose config for a single app (it
@@ -135,6 +136,7 @@ packages  ✕──  apps/*              (packages never import apps)
 | `pnpm design:tokens` | regenerates `apps/web/src/styles/theme.css` from `DESIGN.md` |
 | `pnpm db:migrate` / `db:generate <name>` / `db:revert` | proxies to the api's ORM scripts |
 | `pnpm db:seed` | seeds local data (fictional only) |
+| `pnpm release:notes` | draft changelog entries from commits since the last tag (`git-cliff`, `cliff.toml`) |
 
 ---
 
