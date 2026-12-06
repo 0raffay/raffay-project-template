@@ -51,8 +51,9 @@ apps/api/
 │   │   └── logger/                  nestjs-pino setup
 │   │
 │   └── common/                  shared, framework-level pieces used by many features
-│       ├── auth/                    jwt-auth.guard.ts, roles.guard.ts, public.decorator.ts,
-│       │                            roles.decorator.ts, current-user.decorator.ts
+│       ├── auth/                    jwt-auth.guard.ts, permission.guard.ts, public.decorator.ts,
+│       │                            require-permission.decorator.ts, current-user.decorator.ts,
+│       │                            current-access.decorator.ts (membership + scope), see roles-permissions.md
 │       ├── errors/                  app-error.ts, error-codes.ts, all-exceptions.filter.ts
 │       ├── interceptors/
 │       ├── pagination/              paginate() helper + types
@@ -129,7 +130,7 @@ features ──► providers ──► infrastructure ──► config ──►
 ## 4. Responsibilities
 
 ### Controller
-- Decorators only: route, guards/roles, Swagger (`@ApiTags`, `@ApiOkResponse`…), and params using DTOs.
+- Decorators only: route, `@RequirePermission(...)` or `@Public()` (one is mandatory), Swagger (`@ApiTags`, `@ApiOkResponse`…), and params using DTOs.
 - Body/query/params are validated by the global `ZodValidationPipe` through `createZodDto` DTOs.
 - Calls **one** service method and returns its result. No `try/catch`, no data shaping, no repositories.
 - Routes come from `@<project>/contracts` route constants, so web and api can't drift.

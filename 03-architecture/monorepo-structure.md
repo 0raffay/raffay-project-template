@@ -69,6 +69,8 @@ packages/contracts/src/
 │   ├── pagination.schema.ts paginationQuerySchema, paginatedResponse(schema)
 │   ├── api-error.schema.ts  the single error response shape
 │   └── primitives.ts        id, email, phone, money, dateString…
+├── auth/
+│   └── permissions.ts       PERMISSIONS, ROLE_PERMISSIONS (role → permission → scope), from docs/product/roles-permissions.md
 └── <feature-slug>/
     ├── <feature-slug>.schemas.ts   create/update/query/response schemas
     ├── <feature-slug>.enums.ts     status enums etc. (as const objects + z.enum)
