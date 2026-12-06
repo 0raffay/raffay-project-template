@@ -61,7 +61,7 @@ apps/web/
 ├── e2e/                         Playwright specs (<flow>.e2e.ts)
 ├── index.html                   includes the no-flash theme script
 ├── CLAUDE.md                    frontend-specific agent rules (short; points here)
-├── Dockerfile                   build → static files served by Caddy/Nginx
+├── Dockerfile                   build → Caddy image serving the SPA and proxying /api (see docker.md)
 ├── components.json, vite.config.ts, tsconfig.json, vitest.config.ts, eslint.config.js
 └── .env.example
 ```

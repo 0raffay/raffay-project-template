@@ -44,7 +44,7 @@ apps/api/
 │   │   ├── <ai|payments|whatsapp|…>/  one folder per external service the business specs need
 │   │
 │   ├── infrastructure/          technical plumbing, no business rules
-│   │   ├── database/                typeorm.module.ts, data-source.ts (CLI), base.entity.ts, naming strategy
+│   │   ├── database/                typeorm.module.ts, data-source.ts (CLI), migrate.ts (production runner), base.entity.ts, naming strategy
 │   │   ├── queue/                   bullmq root module, queue-names.ts (all queue names in one place)
 │   │   ├── cache/                   redis client module
 │   │   ├── realtime/                socket.io Redis adapter (the gateway lives in features/realtime)

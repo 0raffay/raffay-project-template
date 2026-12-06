@@ -32,7 +32,7 @@ fails the build when the layout drifts.
 │   ├── guidelines/          rules copied from the guideline library (this file lives here)
 │   └── implementation/      one folder per feature: feature-plan.md, database-schema.md (see docs-system.md)
 ├── scripts/                 repo tooling (.mjs): checks, scaffolders, generators, agent hooks
-├── deploy/                  production: docker-compose.prod.yml, Caddyfile, backup/restore scripts
+├── deploy/                  production: docker-compose.prod.yml, Caddyfile, backup/ (image), scripts/ (deploy, rollback, restore), SERVER.md
 ├── .github/                 workflows (ci.yml, deploy.yml), PR template
 ├── .claude/                 settings.json (hooks), commands/, skills/
 ├── .husky/                  pre-commit, commit-msg

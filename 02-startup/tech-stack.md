@@ -68,7 +68,7 @@ Full layout: `03-architecture/monorepo-structure.md`.
 | File storage | `StorageService` with `local` and `s3` drivers (`@aws-sdk/client-s3`, which works with S3 and MinIO) | `06-libraries/file-storage.md` |
 | Logging | `nestjs-pino` (JSON in prod, pretty output in dev) | `03-architecture/error-handling-logging.md` |
 | Error tracking | `@sentry/nestjs` + `@sentry/react` (optional, on when a DSN is set; Sentry or self-hosted GlitchTip) | `03-architecture/error-handling-logging.md` |
-| Health checks | `@nestjs/terminus` (`/health`: database, Redis) | `09-deployment/vm-deployment.md` |
+| Health checks | `@nestjs/terminus` (`/api/health`: database, Redis) | `09-deployment/vm-deployment.md` |
 | Scheduling | `@nestjs/schedule` for simple crons; BullMQ repeatable jobs for anything that must survive restarts | `06-libraries/bullmq.md` |
 
 ### Auth model (decided)
@@ -154,7 +154,7 @@ Details: `02-startup/tooling.md`.
 |---|---|
 | Containers | A multi-stage `Dockerfile` per app (`apps/api`, `apps/web`) |
 | Local dev services | `docker-compose.dev.yml`: Postgres, Redis, Mailpit (and MinIO, optional) |
-| Production | `docker-compose.prod.yml` on a VM: api, web (static files served by Caddy/Nginx), Postgres, Redis |
+| Production | `docker-compose.prod.yml` on a VM: web (Caddy: static SPA + reverse proxy + TLS), api, worker (optional), Postgres, Redis, backup |
 | Reverse proxy / TLS | **Caddy** (automatic HTTPS) |
 
 Details: `09-deployment/`.

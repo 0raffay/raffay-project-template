@@ -129,6 +129,7 @@ Each guide owns its variables. This is the index; `.env.example` is the full lis
 | Logging / errors | `LOG_LEVEL`, `LOG_PRETTY`, `SENTRY_*` | `error-handling-logging.md` §7 |
 | Providers | `<PROVIDER>_DRIVER` (`fake` or real) + `<PROVIDER>_*` keys, e.g. `WHATSAPP_*`, `PAYMENTS_*`, `AI_*` | the provider's section in the feature plan |
 | Web | `VITE_API_URL`, `VITE_WS_URL`, `VITE_APP_NAME`, `VITE_SENTRY_DSN`, `VITE_*_ENABLED` | §3 |
+| Deploy (VM `.env` only) | `IMAGE_TAG`, `APP_HOST`, `ROOT_HOST`, `POSTGRES_USER`/`POSTGRES_PASSWORD`/`POSTGRES_DB`, `STORAGE_PUBLIC_ORIGIN`, `SENTRY_ORIGIN`, `BACKUP_*` | `docker.md`, `vm-deployment.md` |
 
 **Naming:** `SCREAMING_SNAKE_CASE`, prefixed by area (`S3_`, `SMTP_`, `WHATSAPP_`). Durations end in `_TTL`
 or `_MS`. Booleans are `_ENABLED` or plain adjectives (`COOKIE_SECURE`).
@@ -173,7 +174,7 @@ Grouped by area, a comment per variable (what it is, allowed values, how to gene
 | `production` | production VM | `deploy/.env` on the VM | Swagger off, `COOKIE_SECURE=true`, JSON logs |
 
 ### Production secrets
-- Live in `deploy/.env` on the VM: owned by the deploy user, `chmod 600`, **never committed**. The committed
+- Live in `/opt/<project>/.env` on the VM (the `deploy/.env` of the layout): owned by the deploy user, `chmod 600`, **never committed**. The committed
   `deploy/.env.production.example` lists every variable without values.
 - CI only holds what it needs to deploy (SSH key, registry token) as GitHub Actions secrets. App secrets
   aren't copied through CI.
