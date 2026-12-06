@@ -75,7 +75,8 @@ src/features/<slug>/
 │   ├── <slug>.service.ts        axios calls through lib/api ONLY. Returns typed data (contracts types).
 │   ├── <slug>.keys.ts           query key factory: leadsKeys.all / .list(params) / .detail(id)
 │   ├── <slug>.api.ts            TanStack Query hooks + queryOptions: useLeads(), useCreateLead()…
-│   └── <slug>.types.ts          (optional) frontend-only view types. API types come from contracts.
+│   ├── <slug>.types.ts          (optional) frontend-only view types. API types come from contracts.
+│   └── <slug>.handlers.ts       MSW handlers for tests, built from contract types
 ├── components/                  UI used only by this feature
 ├── context/                     (optional) <name>.context.tsx: feature state via compound-component context
 ├── hooks/                       (optional) feature-local hooks: use-<name>.ts
@@ -96,7 +97,7 @@ route file → page → hook (*.api.ts) → service (*.service.ts) → lib/api (
   contract changes, and both apps pick it up in the same commit.
 
 ### Allowed file suffixes (apps/web)
-`.page.tsx` `.api.ts` `.service.ts` `.keys.ts` `.types.ts` `.context.tsx` `.constants.ts` `.utils.ts`
+`.page.tsx` `.api.ts` `.service.ts` `.keys.ts` `.types.ts` `.handlers.ts` `.context.tsx` `.constants.ts` `.utils.ts`
 `.test.ts(x)` `.e2e.ts`. Hooks are named `use-*.ts(x)`. Components are plain kebab-case `.tsx`
 (`lead-card.tsx`). Route files follow TanStack Router naming.
 
