@@ -44,7 +44,8 @@ fails the build when the layout drifts.
 ├── pnpm-workspace.yaml      apps/*, packages/*
 ├── turbo.json
 ├── .nvmrc                   Node Active LTS
-├── .editorconfig, .gitignore, .prettierrc, .prettierignore
+├── .editorconfig, .gitattributes, .gitignore, .prettierrc, .prettierignore
+├── .vscode/                 recommended extensions + workspace settings
 └── commitlint.config.mjs
 ```
 
