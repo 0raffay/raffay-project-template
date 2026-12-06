@@ -47,7 +47,7 @@ apps/api/
 │   │   ├── database/                typeorm.module.ts, data-source.ts (CLI), base.entity.ts, naming strategy
 │   │   ├── queue/                   bullmq root module, queue-names.ts (all queue names in one place)
 │   │   ├── cache/                   redis client module
-│   │   ├── realtime/                socket.io redis adapter, ws auth middleware
+│   │   ├── realtime/                socket.io Redis adapter (the gateway lives in features/realtime)
 │   │   └── logger/                  nestjs-pino setup
 │   │
 │   └── common/                  shared, framework-level pieces used by many features

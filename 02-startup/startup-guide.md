@@ -91,7 +91,7 @@ Build the layout from `backend-structure.md` by hand (no `nest new` boilerplate 
    Swagger, shutdown hooks).
 3. **Infrastructure:** `database/` (module, `data-source.ts` for the CLI, `BaseEntity`, `TenantEntity`,
    snake_case naming strategy), `queue/` (root module, `queue-names.ts`), `cache/`, `realtime/` (Redis
-   adapter, socket auth), `logger/` (`error-handling-logging.md` §3).
+   adapter), `logger/` (`error-handling-logging.md` §3).
 4. **Common:** `errors/` (`AppError` family + filter), `auth/` (guards, decorators, `scoped(access)`),
    `pagination/`, `utils/`, `Clock` provider.
 5. **Providers** (each with a fake/dev driver): `storage/` (local + s3), `mail/` (SMTP → Mailpit),
@@ -117,7 +117,8 @@ Swagger at `/api/docs` lists the auth and org endpoints.
 | `organizations` | create org (on sign-up/onboarding), org settings, switch org | single-business products: one org from seed, switcher hidden |
 | `members` | invite, accept, change role, suspend, remove | `roles-permissions` memberships |
 | `audit-logs` | write helper + `GET /audit-logs` for admins | `roles-permissions` §9 |
-| `uploads` | `POST /uploads` → upload target → `fileId` | `06-libraries/file-storage.md` |
+| `uploads` | `POST /uploads` → upload target → `fileId`, `GET /files/:id`, cleanup job | `06-libraries/file-storage.md` |
+| `realtime` | the socket gateway (auth, `org.join`) + `RealtimeService` used by other features | `06-libraries/websockets.md` |
 | `notifications` | in-app notifications + realtime push (only if the specs need them) | optional |
 | `platform` | platform admin: org list, user lookup, audited "view as" | `auth-security.md`, platform roles |
 

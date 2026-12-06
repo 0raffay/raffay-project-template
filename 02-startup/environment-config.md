@@ -120,7 +120,7 @@ Each guide owns its variables. This is the index; `.env.example` is the full lis
 
 | Area | Variables | Owner doc |
 |---|---|---|
-| App | `NODE_ENV`, `APP_ENV`, `PORT`, `API_URL`, `WEB_URL`, `APP_VERSION`, `SWAGGER_ENABLED`, `CORS_ORIGINS` | this doc, `backend-structure.md` |
+| App | `NODE_ENV`, `APP_ENV`, `PORT`, `API_URL`, `WEB_URL`, `APP_VERSION`, `SWAGGER_ENABLED`, `CORS_ORIGINS`, `PROCESS_ROLE` (`all`/`api`/`worker`) | this doc, `backend-structure.md` |
 | Database | `DATABASE_URL` (or `DB_HOST`/`DB_PORT`/`DB_USER`/`DB_PASSWORD`/`DB_NAME`), `DB_SSL`, `DB_POOL_MAX` | ORM guide |
 | Redis / queues | `REDIS_URL`, `QUEUE_PREFIX` | `06-libraries/bullmq.md` |
 | Auth | `AUTH_METHODS`, `JWT_ACCESS_SECRET(_PREVIOUS)`, `ACCESS_TOKEN_TTL`, `REFRESH_TOKEN_TTL`, `APP_ENCRYPTION_KEY`, `GOOGLE_*`, `SMS_DRIVER` + keys, `COOKIE_DOMAIN`, `COOKIE_SECURE` | `auth-security.md` §12 |
