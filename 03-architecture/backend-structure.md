@@ -54,7 +54,7 @@ apps/api/
 │       ├── auth/                    jwt-auth.guard.ts, permission.guard.ts, public.decorator.ts,
 │       │                            require-permission.decorator.ts, no-org.decorator.ts, current-user.decorator.ts,
 │       │                            current-access.decorator.ts (membership + scope), see roles-permissions.md
-│       ├── errors/                  app-error.ts, all-exceptions.filter.ts (error codes come from contracts)
+│       ├── errors/                  app-error.ts, all-exceptions.filter.ts, api-errors.decorator.ts (codes from contracts)
 │       ├── interceptors/
 │       ├── pagination/              paginate() helper + types
 │       ├── utils/                   pure helpers (dates, money, phone, slug…)
@@ -62,6 +62,7 @@ apps/api/
 │
 ├── migrations/                  <timestamp>-<kebab-name>.ts (TypeORM) or drizzle/ (Drizzle)
 ├── seeds/                       seed scripts with fictional data
+├── scripts/                     app-local CLI helpers (db-generate.mjs)
 ├── test/
 │   ├── setup/                   testcontainers bootstrap, app factory, auth helpers
 │   ├── factories/               entity factories (fictional data)
