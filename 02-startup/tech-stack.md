@@ -53,7 +53,7 @@ Full layout: `03-architecture/monorepo-structure.md`.
 | Concern | Library | Guide |
 |---|---|---|
 | Framework | `@nestjs/core` (Express adapter) | `03-architecture/backend-structure.md` |
-| Config | `@nestjs/config` + env validated with a Zod schema at startup | `02-startup/environment-config.md` |
+| Config | `@nestjs/config` (`registerAs` namespaces) + env validated with a Zod schema at startup | `02-startup/environment-config.md` |
 | ORM (default) | `typeorm` + `@nestjs/typeorm` | `06-libraries/typeorm.md` |
 | ORM (alternative) | `drizzle-orm` + `drizzle-kit` | `06-libraries/drizzle.md` |
 | Migrations | ORM-native migrations, **never** `synchronize: true` outside throwaway tests | ORM guide |

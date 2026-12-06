@@ -181,7 +181,9 @@ docs/implementation/<slug>/
 | `apps/api/.env.example` | yes | every api variable, with safe local defaults and a comment per variable |
 | `apps/web/.env.example` | yes | every `VITE_*` variable |
 | `apps/*/.env` | **never** | local values (copied from `.example`) |
+| `apps/api/.env.test` | yes | test settings (fakes only, no real secrets) |
 | `deploy/.env.production.example` | yes | production variable list without values |
+| `deploy/.env` (on the VM only) | **never** | staging/production values, `chmod 600` |
 
 Each app validates its env with a Zod schema at startup and crashes with a clear message when a
 variable is missing. Details: `02-startup/environment-config.md`.
