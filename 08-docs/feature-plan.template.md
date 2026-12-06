@@ -90,7 +90,7 @@ HOW TO USE
 ### Realtime
 | Event | Direction | Room / audience | Purpose |
 |---|---|---|---|
-| `<event:name>` | server → client | <org:{id}> | <one line> |
+| `<resource>.<past-verb>` | server → client | `org:<id>` / `user:<id>` | <one line> |
 
 ### Env vars
 | Variable | App | Required | Purpose |
@@ -100,7 +100,7 @@ HOW TO USE
 ### Pages
 | Route | Page component | Access | Purpose |
 |---|---|---|---|
-| `/app/<path>` | `<name>.page.tsx` | <roles / public> | <one line> |
+| `/<path>` | `<name>.page.tsx` | <roles / public> | <one line> |
 
 ### Emails & notifications
 | Name | Channel | Trigger | Recipient |

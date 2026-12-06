@@ -129,6 +129,11 @@ Plain Node ESM, no build step, no dependencies beyond the root dev deps. Each pr
 `pnpm check` = `turbo lint typecheck test` + `check:structure` + `check:docs`. It's what CI runs and what
 "done" means.
 
+The scripts come from the library's `scripts/` folder: shared helpers in `scripts/lib/` (repo paths, markdown
+tables, reading facts from the code) and the default rules in `scripts/lib/defaults.mjs`. Project-specific
+exceptions go in `scripts/check.config.mjs` (start from `check.config.example.mjs`), each with a comment saying
+why. Never edit the checks to make a project pass.
+
 ---
 
 ## 6. Editor (VS Code / Cursor)

@@ -97,10 +97,12 @@ src/features/<slug>/
 ```
 
 ### Allowed file suffixes (apps/api)
-`.module.ts` `.controller.ts` `.service.ts` `.queries.ts` `.dto.ts` `.entity.ts` `.processor.ts`
-`.gateway.ts` `.event.ts` `.listener.ts` `.guard.ts` `.decorator.ts` `.filter.ts` `.interceptor.ts`
-`.pipe.ts` `.config.ts` `.driver.ts` `.types.ts` `.constants.ts` `.utils.ts` `.spec.ts` `.e2e-spec.ts`
-(`.schema.ts` only with Drizzle)
+`.module.ts` `.controller.ts` `.service.ts` `.queries.ts` `.dto.ts` `.entity.ts` `.processor.ts` `.jobs.ts`
+`.gateway.ts` `.event.ts` `.listener.ts` `.guard.ts` `.strategy.ts` `.decorator.ts` `.filter.ts`
+`.interceptor.ts` `.pipe.ts` `.config.ts` `.driver.ts` `.transport.ts` `.adapter.ts` `.types.ts`
+`.constants.ts` `.utils.ts` `.spec.ts` `.e2e-spec.ts` (`.schema.ts` only with Drizzle).
+Inside `features/` every file needs one of these. In `common/`, `infrastructure/` and `providers/` plain
+kebab-case names (`queue-names.ts`, `data-source.ts`) are fine too. `.tsx` only in `providers/mail/templates/`.
 
 ---
 

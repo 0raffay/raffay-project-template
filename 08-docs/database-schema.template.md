@@ -35,7 +35,7 @@ HOW TO USE
 |---|---|---|---|---|
 | `id` | uuid | no | uuid v7 | primary key |
 | `organization_id` | uuid | no | | FK → `organizations.id`, on delete cascade <!-- tenant-scoped only --> |
-| `<column>` | <text / varchar(n) / integer / numeric(12,2) / boolean / timestamptz / jsonb / enum `<name>`> | <yes/no> | <value> | <meaning, allowed values, units, money in minor units?> |
+| `<column>` | <text / varchar(n) / integer / bigint / boolean / timestamptz / date / jsonb / uuid> | <yes/no> | <value> | <meaning, allowed values (CHECK), units; money = bigint minor units + currency> |
 | `created_at` | timestamptz | no | now() | |
 | `updated_at` | timestamptz | no | now() | auto-updated |
 
@@ -62,7 +62,7 @@ HOW TO USE
 
 | Enum | Values | Used by |
 |---|---|---|
-| `<enum_name>` | `a`, `b`, `c` | `<table>.<column>` (mirrors `packages/contracts/src/<slug>/<slug>.enums.ts`) |
+| `<enum_name>` | `a`, `b`, `c` | `<table>.<column>`: text + CHECK constraint (mirrors `packages/contracts/src/<slug>/<slug>.enums.ts`) |
 
 ---
 
