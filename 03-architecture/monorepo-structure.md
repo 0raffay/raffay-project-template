@@ -68,13 +68,15 @@ packages/contracts/src/
 ├── common/
 │   ├── pagination.schema.ts paginationQuerySchema, paginatedResponse(schema)
 │   ├── api-error.schema.ts  the single error response shape
+│   ├── error-codes.ts       every API error code (enum), shared by api + web
 │   └── primitives.ts        id, email, phone, money, dateString…
 ├── auth/
 │   └── permissions.ts       PERMISSIONS, ROLE_PERMISSIONS (role → permission → scope), from docs/product/roles-permissions.md
 └── <feature-slug>/
     ├── <feature-slug>.schemas.ts   create/update/query/response schemas
     ├── <feature-slug>.enums.ts     status enums etc. (as const objects + z.enum)
-    └── <feature-slug>.routes.ts    API path constants used by both web services and api controllers
+    ├── <feature-slug>.routes.ts    API path constants used by both web services and api controllers
+    └── <feature-slug>.events.ts    (optional) realtime event payload schemas
 ```
 
 Rules:

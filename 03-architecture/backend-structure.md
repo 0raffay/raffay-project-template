@@ -54,7 +54,7 @@ apps/api/
 │       ├── auth/                    jwt-auth.guard.ts, permission.guard.ts, public.decorator.ts,
 │       │                            require-permission.decorator.ts, current-user.decorator.ts,
 │       │                            current-access.decorator.ts (membership + scope), see roles-permissions.md
-│       ├── errors/                  app-error.ts, error-codes.ts, all-exceptions.filter.ts
+│       ├── errors/                  app-error.ts, all-exceptions.filter.ts (error codes come from contracts)
 │       ├── interceptors/
 │       ├── pagination/              paginate() helper + types
 │       ├── utils/                   pure helpers (dates, money, phone, slug…)
@@ -139,7 +139,7 @@ features ──► providers ──► infrastructure ──► config ──►
 - The **only** place with business logic for the feature. One service per feature. If it grows past
   ~400 lines, the feature is too big: split it into two features with their own slugs.
 - Uses repositories (`@InjectRepository`) or `<slug>.queries.ts`. Transactions go through `DataSource.transaction`.
-- Throws `AppError` subclasses / Nest HTTP exceptions with an error code from `common/errors/error-codes.ts`.
+- Throws `AppError` subclasses / Nest HTTP exceptions with an error code from `@<project>/contracts` (`common/error-codes.ts`).
 - Returns plain objects that match the contract **response schema** (map entities → response; never
   return an entity with secrets like `passwordHash`).
 
