@@ -171,7 +171,7 @@ export const Route = createFileRoute('/_app/leads/')({
 | Rule | Limit |
 |---|---|
 | Function / component length | 110 lines |
-| File length | 300 lines |
+| File length | 300 working size (`check:structure` warning) · 450 hard ceiling (error); declarative files (`*.columns.tsx`, `*.handlers.ts`, constants) exempt |
 | Cyclomatic complexity | 20 |
 | Nesting depth | 4 |
 | Parameters / props objects | 4 params (props are one object) |
@@ -183,7 +183,9 @@ export const Route = createFileRoute('/_app/leads/')({
 | Importing another feature's internals | not allowed |
 | `import.meta.env` outside `src/env.ts` | not allowed |
 
-Split the component instead of raising a limit. Never disable a rule to get green.
+Split the component instead of raising a limit, following "How to split" in `code-principles.md` §4: small
+single-use sub-components stay in the same file below the main export, no `helpers.ts`/`utils.ts` in a
+feature, no `-part-2` files. Never disable a rule to get green.
 
 ---
 

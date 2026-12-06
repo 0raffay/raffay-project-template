@@ -5,9 +5,11 @@
 //   • DESIGN.md → regenerates theme.css + design-tokens.gen.ts;
 //   • feature files → checks structure, and docs for that feature.
 // Problems go to stderr with exit code 2, which Claude Code shows to the agent to fix right away.
+// check:structure warnings about the edited file or its folder (size, crowded folder, vague name) go back
+// as additionalContext with exit 0: the agent sees them, nothing is blocked.
 // Exit 0 silently when everything is fine or the file isn't ours to check.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { relative } from 'node:path';
+import { dirname, relative } from 'node:path';
 import { ROOT, toPosix } from './lib/repo.mjs';
 
 const input = await new Promise((resolve) => {
@@ -30,6 +32,7 @@ if (relPath.startsWith('..')) process.exit(0); // outside the repo
 
 const node = (script, args = []) => spawnSync(process.execPath, [`scripts/${script}`, ...args], { cwd: ROOT, encoding: 'utf8' });
 const messages = [];
+const notes = [];
 
 // 1. Lint the edited file.
 if (/\.(ts|tsx|mjs|js)$/.test(relPath) && !relPath.endsWith('.gen.ts') && !relPath.includes('routeTree.gen')) {
@@ -59,7 +62,15 @@ const structural = /^(apps\/(api|web)\/src|packages\/contracts\/src)\//.test(rel
 
 if (structural) {
   const r = node('check-structure.mjs');
-  if (r.status !== 0) messages.push((r.stderr || r.stdout).trim());
+  if (r.status !== 0) messages.push(r.stderr.trim() || r.stdout.trim());
+  // Warnings are "⚠ <file>: message" + an optional "    → fix" line. Keep the ones about this file or its folder.
+  const folder = dirname(relPath);
+  for (const block of r.stdout.split(/\n(?=⚠ )/)) {
+    const target = /^⚠ (.+?): /.exec(block)?.[1];
+    if (target === relPath || target === folder) {
+      notes.push(block.split('\n').filter((l) => /^(⚠ | {4}→)/.test(l)).join('\n'));
+    }
+  }
 }
 if (feature && feature !== 'common') {
   const r = node('check-docs.mjs', ['--feature', feature, '--quiet']);
@@ -71,6 +82,10 @@ if (feature && feature !== 'common') {
 }
 
 if (messages.length) {
-  process.stderr.write(`${messages.join('\n\n')}\n`);
+  process.stderr.write(`${[...messages, ...notes].join('\n\n')}\n`);
   process.exit(2);
+}
+if (notes.length) {
+  const additionalContext = `Warnings (not blocking), see docs/guidelines/code-principles.md §4 "How to split":\n${notes.join('\n')}`;
+  process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext } }));
 }

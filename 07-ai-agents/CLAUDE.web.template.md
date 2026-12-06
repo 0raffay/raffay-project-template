@@ -63,5 +63,8 @@ a form-level alert and keep the input. Guide: `docs/guidelines/libraries/tanstac
 
 ## Limits
 
-Component/function ≤ 110 lines, file ≤ 300, complexity ≤ 20, depth ≤ 4, no nested ternaries. Split
-components instead of raising limits.
+Component/function ≤ 110 lines, complexity ≤ 20, depth ≤ 4, no nested ternaries (errors). File: 300 lines
+is a warning to look again, 450 the hard ceiling. When something is too big, split it like this
+(`docs/guidelines/code-principles.md` §4 "How to split"): remove → reuse → extract inside the same file →
+only then a new file with one clear job and a real name. No single-use files under ~40 lines, no
+`helpers.ts`/`utils.ts`/`-part-2` files, no extra prop drilling.

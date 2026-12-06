@@ -181,7 +181,7 @@ features ──► providers ──► infrastructure ──► config ──►
 | Rule | Limit |
 |---|---|
 | Function length | 80 lines |
-| File length | 400 lines |
+| File length | 400 working size (`check:structure` warning) · 600 hard ceiling (error); declarative files exempt |
 | Cyclomatic complexity | 15 |
 | Nesting depth | 4 |
 | Parameters | 4 (use an options object) |
@@ -190,7 +190,8 @@ features ──► providers ──► infrastructure ──► config ──►
 | `console.*` | not allowed (use the injected logger) |
 | `process.env` outside `src/env.ts` | not allowed |
 
-Split the function instead of raising a limit. Never disable a rule to get green.
+Split the function instead of raising a limit, following "How to split" in `code-principles.md` §4 (remove,
+reuse, extract in the file, and only then a new, well-named file). Never disable a rule to get green.
 
 ---
 

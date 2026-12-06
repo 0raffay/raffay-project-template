@@ -40,7 +40,7 @@ Path alias in each app: `@/*` → `src/*`. No other aliases. Cross-package impor
 | Rule | Setting |
 |---|---|
 | `max-lines-per-function` | api 80 · web 110 (skip blank lines and comments) |
-| `max-lines` | api 400 · web 300 |
+| `max-lines` | api 600 · web 450, the **hard ceiling** (skip blank lines and comments). Off for declarative files (below). The working size, api 400 · web 300, is a `check:structure` **warning**, not a lint error |
 | `complexity` | api 15 · web 20 |
 | `max-depth` | 4 |
 | `max-params` | 4 |
@@ -64,6 +64,11 @@ Path alias in each app: `@/*` → `src/*`. No other aliases. Cross-package impor
 
 Tests (`*.spec.ts`, `*.test.tsx`, `test/**`, `e2e/**`) relax the length limits and allow non-null
 assertions. Nothing else is relaxed.
+
+**Declarative files** have no `max-lines` (their length is data, not complexity): contract
+`*.schemas.ts` / `*.enums.ts`, `*.constants.ts`, MSW `*.handlers.ts`, table column definitions
+`*.columns.tsx`, mail templates (`providers/mail/templates/**`), migrations and generated `*.gen.ts`.
+Function length and complexity still apply to them.
 
 ---
 
@@ -120,12 +125,12 @@ Plain Node ESM, no build step, no dependencies beyond the root dev deps. Each pr
 
 | Script | Command | Does |
 |---|---|---|
-| `check-structure.mjs` | `pnpm check:structure` | folders and file suffixes match `backend-structure.md` / `frontend-structure.md` / `monorepo-structure.md`; feature slug exists in all four places; `components/ui/` holds only shadcn components (`shadcnComponents`) |
+| `check-structure.mjs` | `pnpm check:structure` | folders and file suffixes match `backend-structure.md` / `frontend-structure.md` / `monorepo-structure.md`; feature slug exists in all four places; `components/ui/` holds only shadcn components (`shadcnComponents`). **Warnings** (never fail): a file past the working size (`softLimits.fileLines`), a crowded feature folder (`softLimits.folderFiles`), grab-bag names (`helpers`, `misc`, `part-2`…) |
 | `check-docs.mjs` | `pnpm check:docs` | every feature has `feature-plan.md` + `database-schema.md`; §7 tables match the code (endpoints, jobs, env vars, pages, permissions) |
 | `check-docs-staged.mjs` | commit-msg hook | staged feature/migration/env changes come with doc changes or `[docs: none]` |
 | `new-feature.mjs` | `pnpm new:feature <slug> [--api] [--web] [--entity <name>] [--dry-run]` | scaffolds contracts, api, web and docs from `scripts/templates/` (feature code templates + the doc templates copied from the library); registers the module at the `// new-feature:imports` / `// new-feature:modules` markers in `app.module.ts` and exports from contracts `index.ts` |
 | `design-tokens.mjs` | `pnpm design:tokens` (`--check` in lint-staged/CI) | `DESIGN.md` YAML → `apps/web/src/styles/theme.css` (colors, radius, shadows, `type-*` utilities) + `apps/web/src/lib/design-tokens.gen.ts` (motion, breakpoints, z-index); fails on missing tokens, light/dark mismatch or AA contrast failures. Needs the root dev dependency `yaml` |
-| `agent-post-edit.mjs` | Claude Code hook | after an agent edits a file: lint that file, check structure and docs for its feature, print what's missing |
+| `agent-post-edit.mjs` | Claude Code hook | after an agent edits a file: lint that file, check structure and docs for its feature, print what's missing (blocking); soft-limit warnings for that file come back as non-blocking context |
 
 `pnpm check` = `turbo lint typecheck test` + `check:structure` + `check:docs`. It's what CI runs and what
 "done" means.

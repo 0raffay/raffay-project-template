@@ -57,6 +57,13 @@ A feature uses another feature only through its exported service. Cycles → use
 - Every endpoint: success, 400, 401, 403, 404 (incl. another org's id), and its business rules (422/409).
 - Use `test/factories/` and `asUser(role)`. Providers use their fake drivers. No real network calls.
 
+## Limits
+
+Function ≤ 80 lines, complexity ≤ 15, depth ≤ 4, ≤ 4 params (errors). File: 400 lines is a warning to look
+again, 600 the hard ceiling. Split like `docs/guidelines/code-principles.md` §4 "How to split": remove →
+reuse → extract inside the same file → only then a new, well-named file. A service near the ceiling means
+the feature should become two features: propose it, don't scatter files.
+
 ## Logging
 
 `PinoLogger` injected per class. `this.logger.info({ leadId, orgId }, 'Lead assigned')`: object first,

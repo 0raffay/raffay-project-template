@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // pnpm check:structure — folders, file names and feature slugs match docs/guidelines/*-structure.md.
 // Exceptions go in scripts/check.config.mjs, never in this file.
-import { basename, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import {
   P, ROOT, Report, allFeatureSlugs, exists, isDir, isGitIgnored, isKebab, listDirs, listFiles,
-  loadConfig, rel, walk,
+  loadConfig, read, rel, walk,
 } from './lib/repo.mjs';
 
 const config = await loadConfig();
@@ -146,6 +146,44 @@ for (const folder of listDirs(P.contracts)) {
     if (folder === 'auth' && n === 'permissions.ts') continue;
     if (!(n.startsWith(`${folder}.`) && hasSuffix(n, config.contracts.suffixes))) {
       report.error(rel(f), `contracts/${folder}/ holds ${folder}.{schemas,enums,routes,events}.ts`);
+    }
+  }
+}
+
+// ── Soft limits (warnings only): code-principles.md §4 "How to split" ─────────
+const soft = config.softLimits;
+/** Non-blank lines that aren't only a comment (close to ESLint's skipBlankLines + skipComments). */
+const codeLines = (file) =>
+  read(file).split('\n').filter((l) => {
+    const t = l.trim();
+    return t && !t.startsWith('//') && !t.startsWith('/*') && !t.startsWith('*');
+  }).length;
+
+for (const [app, src, features] of [['api', P.apiSrc, P.apiFeatures], ['web', P.webSrc, P.webFeatures]]) {
+  const max = soft.fileLines[app];
+  for (const file of walk(src)) {
+    const r = rel(file);
+    const name = basename(file);
+    if (!/\.(ts|tsx)$/.test(name) || name === 'routeTree.gen.ts') continue;
+    if (r.startsWith('apps/web/src/components/ui/')) continue; // shadcn output, CLI-owned
+    const inFeature = r.startsWith(`${rel(features)}/`);
+    const bare = name.replace(/\.tsx?$/, '');
+    if (soft.vagueNames.test(bare) || (app === 'web' && inFeature && /(^|[-.])utils$/.test(bare))) {
+      report.warn(r, 'name says where the code was cut from, not what it does', 'move each function next to what it serves, or name the module for its one job (code-principles.md §4)');
+    }
+    if (hasSuffix(name, soft.declarative) || soft.declarativeFolders.some((f) => r.includes(f))) continue;
+    const lines = codeLines(file);
+    if (lines > max) {
+      report.warn(r, `${lines} lines (working size ${max}; lint ceiling is higher)`, 'look again: remove → reuse → extract inside the file → only then a new well-named file. A big service = split the feature');
+    }
+  }
+  for (const slug of listDirs(features)) {
+    const dirs = [join(features, slug), ...walk(join(features, slug)).map(dirname)];
+    for (const dir of new Set(dirs)) {
+      const count = listFiles(dir).filter((f) => /\.(ts|tsx)$/.test(f) && !/\.(test|spec)\.tsx?$/.test(f)).length;
+      if (count > soft.folderFiles) {
+        report.warn(rel(dir), `${count} files (more than ${soft.folderFiles}): the feature may be doing too much`, 'propose splitting it into two features rather than adding files');
+      }
     }
   }
 }

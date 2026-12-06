@@ -107,10 +107,40 @@ File and folder casing is in `monorepo-structure.md` §5. Here: what the names *
 | Cyclomatic complexity | 15 | 20 |
 | Nesting depth | 4 | 4 |
 | Parameters | 4 | 4 |
-| File length | 400 lines | 300 lines |
+| File length: working size (warning) | 400 lines | 300 lines |
+| File length: hard ceiling (error) | 600 lines | 450 lines |
+
+Function length and complexity are hard limits: long functions really are harder to read. File length is
+softer, because a long file is often fine: past the working size `check:structure` warns (look at the file
+again), past the ceiling lint fails. Declarative files (schemas, constants, column definitions, MSW
+handlers, mail templates) have no file limit (`tooling.md` §2).
 
 Split instead of raising a limit. **Never disable a lint rule to get green.** If a rule is truly wrong for a
 line, `// eslint-disable-next-line <rule> -- <reason>` is the only accepted form, and review must agree.
+
+### How to split (more files is not the goal)
+
+A limit tells you a unit is doing too much. It doesn't tell you where to cut, and a bad split (a pile of
+tiny single-use files) is worse than a long file. Before you create a file, go down this list:
+
+1. **Remove first.** Duplication, dead code, over-general options, defensive code for impossible states.
+2. **Reuse what exists.** `components/shared/`, `components/ui/`, an existing hook, `lib/`, `common/`,
+   another service method.
+3. **Extract inside the file.** A helper function or a small sub-component below the main export, in the
+   same file. This fixes function length without adding files.
+4. **Only then a new file**, and only for a unit that has **one clear responsibility and a name that says
+   it** (`lead-status-select.tsx`, `use-lead-filters.ts`, `pricing.ts`), not where it was cut from.
+
+Rules:
+- Split by **responsibility**, never by line count. Never `lead-form-part-2.tsx`, `lead-form-bottom.tsx`.
+- **No single-use files under ~40 lines.** Keep them in the file that uses them.
+- **No grab-bag files**: no `helpers.ts`, `misc.ts`, `utils.ts` inside a web feature. A function lives in
+  the file of the thing it serves, or in a module named for what it does. (`*.utils.ts` in the api is for
+  `common/` and providers, one topic per file.)
+- **Don't add prop drilling to split.** If a cut needs 6 props passed through, cut elsewhere or use the
+  feature's compound-component context.
+- A **crowded feature** (more than ~12 files in one folder, or a service near the ceiling) is a feature that
+  does too much: propose splitting it into two features (two slugs) in the plan, don't add more files.
 
 ---
 

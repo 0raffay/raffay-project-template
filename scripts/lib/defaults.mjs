@@ -56,6 +56,22 @@ export default {
     'toast', 'toaster', 'toggle', 'toggle-group', 'tooltip',
   ],
 
+  /** Warnings only (check:structure never fails on these). See code-principles.md §4 "How to split". */
+  softLimits: {
+    /** Working file size; ESLint max-lines is the hard ceiling (api 600 · web 450). Counts non-blank, non-comment lines. */
+    fileLines: { api: 400, web: 300 },
+    /** Files in one folder of a feature (api feature root or subfolder, web feature subfolder). */
+    folderFiles: 12,
+    /** Files exempt from fileLines: data, not logic. */
+    declarative: [
+      '.schemas.ts', '.enums.ts', '.constants.ts', '.handlers.ts', '.columns.tsx', '.gen.ts',
+      '.spec.ts', '.e2e-spec.ts', '.test.ts', '.test.tsx',
+    ],
+    declarativeFolders: ['/providers/mail/templates/', '/migrations/'],
+    /** File-name stems that say where code was cut from, not what it does. */
+    vagueNames: /(^|[-.])(helpers?|misc|stuff|common-utils|part-?\d+|\d+)$|^utils$/,
+  },
+
   contracts: {
     suffixes: ['.schemas.ts', '.enums.ts', '.routes.ts', '.events.ts', '.test.ts'],
   },

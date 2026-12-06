@@ -148,7 +148,9 @@ Be accurate: if something wasn't tested or a check was skipped, say so.
 }
 ```
 - `agent-post-edit.mjs` reads the edited path from the hook input, lints that file, and checks structure +
-  docs for its feature. Problems are printed back to the agent to fix right away.
+  docs for its feature. Problems are printed back to the agent to fix right away (exit 2). Soft warnings
+  about the edited file or its folder (past the working size, crowded folder, vague name) come back as
+  context without blocking: look again, and split only the way `code-principles.md` §4 says.
 - Personal overrides go in `.claude/settings.local.json` (git-ignored).
 
 ### `.claude/commands/` (project slash commands)
