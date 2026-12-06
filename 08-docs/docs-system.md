@@ -23,7 +23,8 @@ docs/
 ├── guidelines/                  HOW we build (copied from the guideline library; change rarely)
 │   ├── monorepo-structure.md, backend-structure.md, frontend-structure.md, api-contract.md,
 │   ├── auth-security.md, error-handling-logging.md, code-principles.md, testing-strategy.md,
-│   ├── git-workflow.md, design-implementation.md, docs-system.md, libraries/*.md …
+│   ├── git-workflow.md, design-implementation.md, docs-system.md, environment-config.md, tooling.md,
+│   ├── agent-workflow.md, task-recipes.md, libraries/*.md …
 └── implementation/              WHAT EXISTS: one folder per feature
     └── <feature-slug>/
         ├── feature-plan.md      REQUIRED for every feature
