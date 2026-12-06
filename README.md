@@ -39,7 +39,7 @@ doesn't need the library. Use the library to **update** a project's guidelines w
 ## What's inside
 
 **Kinds:** `rules` = follow it (copied into projects) · `template` = copy and fill in · `input` = read to know
-what to build. Each file's front matter says its `kind`, where it's copied (`copy-to`) and when to read it
+what to build · `code` = scripts. Each file's front matter says its `kind`, where it's copied (`copy-to`) and when to read it
 (`read-when`).
 
 | Path | Kind | What it's for |
@@ -83,10 +83,8 @@ what to build. Each file's front matter says its `kind`, where it's copied (`cop
 | **09-deployment** | | |
 | [`docker.md`](09-deployment/docker.md) | rules | Images, Caddyfile, compose files (local + production) |
 | [`vm-deployment.md`](09-deployment/vm-deployment.md) | rules | Server setup, deploy/rollback, backups, monitoring, runbook |
-
-**Coming next:** `scripts/` with the real repo scripts (`check-structure`, `check-docs`, `new-feature` +
-templates, `design-tokens`, `agent-post-edit`, design-reference contrast check). Until they exist, agents
-write them from the spec in `02-startup/tooling.md` §5.
+| **scripts/** | code | Copied into every project: `check-structure`, `check-docs`, `check-docs-staged` (commit hook), `new-feature` + `templates/`, `design-tokens`, `agent-post-edit` (Claude Code hook), shared `lib/`. Spec: `02-startup/tooling.md` §5 |
+| **tools/** | code | Library maintenance only: `pnpm check:references` validates every design reference (tokens + AA contrast) |
 
 ---
 

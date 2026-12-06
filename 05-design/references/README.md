@@ -60,5 +60,5 @@ Use the normalized file for tokens and the source for component detail and chara
 1. Put the measured spec in `sources/<name>.md`.
 2. Create `<name>.md` with the same front-matter shape as the others: every core color token in both
    `light` and `dark`, plus `fonts`, `scale-overrides`, `radius` and `shadows`.
-3. Run the check (in `scripts/`, once it exists): every core token present in both themes, and AA contrast on foreground pairs.
+3. Run `pnpm check:references` (library root, after `pnpm install`): every core token present in both themes, valid hex, matching keys, and AA contrast on foreground pairs.
 4. Add a row to the table above.

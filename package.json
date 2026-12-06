@@ -1,0 +1,12 @@
+{
+  "name": "project-guideline-library",
+  "private": true,
+  "description": "Rules, templates and scripts for bootstrapping full-stack projects. See README.md.",
+  "type": "module",
+  "scripts": {
+    "check:references": "node tools/check-design-references.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.8.0"
+  }
+}

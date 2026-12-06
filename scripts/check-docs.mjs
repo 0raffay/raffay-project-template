@@ -39,6 +39,11 @@ for (const slug of slugs) {
   }
 
   checkPlaceholders(slug, plan);
+  // While the plan is a Draft (planning, before approval) the scaffold's stub code doesn't have to match §7.
+  if (planStatus(plan) === 'Draft') {
+    report.warn(planPath, 'Status is Draft: As-built checks skipped until the plan is approved');
+    continue;
+  }
   if (inApi) {
     checkSchema(slug);
     checkEndpoints(slug, plan);
@@ -55,8 +60,12 @@ process.exit(report.print({ quietWhenOk: quiet }) ? 0 : 1);
 
 // ─────────────────────────────────────────────────────────────────────────────
 
+function planStatus(plan) {
+  return /\*\*Status\*\*\s*\|\s*([A-Za-z ]+?)\s*(\||$)/m.exec(plan.md)?.[1]?.trim();
+}
+
 function checkPlaceholders(slug, plan) {
-  const status = /\*\*Status\*\*\s*\|\s*([A-Za-z ]+?)\s*(\||$)/m.exec(plan.md)?.[1]?.trim();
+  const status = planStatus(plan);
   if (!status || !config.docs.finalStatuses.includes(status)) return;
   const found = placeholders(plan.md);
   if (found.length) {
@@ -104,6 +113,7 @@ function checkEndpoints(slug, plan) {
     }
   }
   for (const r of rows) {
+    if (plain(r[1]).includes('<')) continue; // template placeholder row
     const key = `${plain(r[0]).toUpperCase()} ${normalizePath(plain(r[1]))}`;
     if (/^(GET|POST|PUT|PATCH|DELETE) \//.test(key) && !actual.has(key)) {
       report.error(plan.file, `§7 Endpoints lists ${plain(r[0])} ${plain(r[1])}, which no controller declares`);

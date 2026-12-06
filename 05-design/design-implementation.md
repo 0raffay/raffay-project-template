@@ -50,7 +50,9 @@ apps/web/src/styles/
 - writes `apps/web/src/styles/theme.css`;
 - fails if a required core token is missing or a value isn't a valid color.
 
-The pre-commit hook re-runs it when `DESIGN.md` changes, and fails if `theme.css` is out of date.
+It also writes `apps/web/src/lib/design-tokens.gen.ts` (motion, breakpoints, z-index for TS code). lint-staged runs
+`pnpm design:tokens --check` when `DESIGN.md` is committed and fails if the generated files are out of date; the
+Claude Code post-edit hook regenerates them whenever an agent edits `DESIGN.md`.
 
 ### Generated output shape
 
@@ -175,7 +177,8 @@ Exceptions: charts may read `var(--chart-n)` in config objects, and the generato
 - Script fonts (for example Arabic) load only when that locale is active.
 
 ## 7. Motion
-- `src/lib/motion.ts` exports `duration` and `ease` objects that mirror DESIGN.md `motion` tokens, for
+- `src/lib/design-tokens.gen.ts` (generated) holds the `duration`, `ease` and `spring` values from DESIGN.md `motion`;
+  `src/lib/motion.ts` re-exports them with presets, for
   use with `motion/react`. CSS transitions use `duration-150 ease-standard` utilities.
 - Wrap the app in `<MotionConfig reducedMotion="user">`.
 - Details in `06-libraries/motion.md`.

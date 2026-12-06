@@ -52,7 +52,8 @@ apps/web/
 │   │   ├── query-client.ts          QueryClient defaults
 │   │   ├── utils.ts                 cn() and tiny helpers
 │   │   ├── format.ts                dates, money, numbers (locale-aware)
-│   │   └── motion.ts                motion tokens (from DESIGN.md)
+│   │   ├── motion.ts                motion presets (tokens from design-tokens.gen.ts)
+│   │   └── design-tokens.gen.ts     GENERATED from DESIGN.md (motion, breakpoints, z-index)
 │   ├── providers/               React context providers (theme, auth, i18n, socket)
 │   ├── styles/                  theme.css (generated), tailwind.css, index.css
 │   └── assets/                  images, illustrations, logos (svg preferred)

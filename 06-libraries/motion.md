@@ -17,7 +17,7 @@ and never slows anyone down. Timing and easing come **only** from DESIGN.md `mot
 |---|---|
 | Library | `motion`, imported from `motion/react` |
 | Bundle | `LazyMotion` with `domAnimation` at the root + the `m.*` components (`m.div`); `domMax` only if drag/layout animations are used |
-| Tokens | `src/lib/motion.ts` mirrors DESIGN.md: `duration.{instant,fast,base,slow,slower}` (seconds), `ease.{standard,enter,exit}`, `spring` |
+| Tokens | `src/lib/design-tokens.gen.ts` is generated from DESIGN.md (`pnpm design:tokens`): `duration` (seconds), `ease`, `spring`. `src/lib/motion.ts` re-exports them and adds presets |
 | Reduced motion | `<MotionConfig reducedMotion="user">` at the root: transforms are dropped, opacity stays |
 | Overlays | shadcn/Radix overlays keep their CSS enter/exit animations (`tw-animate-css` classes with token durations). Don't wrap them in Motion too |
 | CSS vs Motion | simple hover/focus/color changes → CSS transitions with the token values (`duration-150 ease-standard`; instant 100 · fast 150 · base 200 · slow 300). Motion for enter/exit, lists, layout and sequences |
@@ -25,14 +25,9 @@ and never slows anyone down. Timing and easing come **only** from DESIGN.md `mot
 ## 2. Tokens
 
 ```ts
-// lib/motion.ts (generated values mirror DESIGN.md)
-export const duration = { instant: 0.1, fast: 0.15, base: 0.2, slow: 0.3, slower: 0.5 } as const;
-export const ease = {
-  standard: [0.2, 0, 0, 1],
-  enter: [0, 0, 0.2, 1],
-  exit: [0.4, 0, 1, 1],
-} as const;
-export const spring = { type: 'spring', stiffness: 400, damping: 30 } as const;
+// lib/motion.ts: tokens come from the generated file, presets live here
+import { duration, ease, spring } from './design-tokens.gen';
+export { duration, ease, spring };
 
 export const fadeInUp = {
   initial: { opacity: 0, y: 8 },

@@ -95,7 +95,8 @@ assertions. Nothing else is relaxed.
 // package.json (root)
 "lint-staged": {
   "*.{ts,tsx,js,mjs}": ["eslint --fix --max-warnings=0", "prettier --write"],
-  "*.{json,md,yml,yaml,css}": ["prettier --write"]
+  "*.{json,md,yml,yaml,css}": ["prettier --write"],
+  "DESIGN.md": ["node scripts/design-tokens.mjs --check"]
 }
 ```
 
@@ -122,8 +123,8 @@ Plain Node ESM, no build step, no dependencies beyond the root dev deps. Each pr
 | `check-structure.mjs` | `pnpm check:structure` | folders and file suffixes match `backend-structure.md` / `frontend-structure.md` / `monorepo-structure.md`; feature slug exists in all four places |
 | `check-docs.mjs` | `pnpm check:docs` | every feature has `feature-plan.md` + `database-schema.md`; §7 tables match the code (endpoints, jobs, env vars, pages, permissions) |
 | `check-docs-staged.mjs` | commit-msg hook | staged feature/migration/env changes come with doc changes or `[docs: none]` |
-| `new-feature.mjs` | `pnpm new:feature <slug> [--api] [--web]` | scaffolds contracts, api, web and docs from `scripts/templates/feature/` |
-| `design-tokens.mjs` | `pnpm design:tokens` | `DESIGN.md` YAML → `apps/web/src/styles/theme.css`; fails on missing tokens or AA contrast failures |
+| `new-feature.mjs` | `pnpm new:feature <slug> [--api] [--web] [--entity <name>] [--dry-run]` | scaffolds contracts, api, web and docs from `scripts/templates/` (feature code templates + the doc templates copied from the library); registers the module at the `// new-feature:imports` / `// new-feature:modules` markers in `app.module.ts` and exports from contracts `index.ts` |
+| `design-tokens.mjs` | `pnpm design:tokens` (`--check` in lint-staged/CI) | `DESIGN.md` YAML → `apps/web/src/styles/theme.css` (colors, radius, shadows, `type-*` utilities) + `apps/web/src/lib/design-tokens.gen.ts` (motion, breakpoints, z-index); fails on missing tokens, light/dark mismatch or AA contrast failures. Needs the root dev dependency `yaml` |
 | `agent-post-edit.mjs` | Claude Code hook | after an agent edits a file: lint that file, check structure and docs for its feature, print what's missing |
 
 `pnpm check` = `turbo lint typecheck test` + `check:structure` + `check:docs`. It's what CI runs and what

@@ -32,7 +32,7 @@ foundation, ready for feature work. **Follow the phases in order.** Each ends wi
 
 1. `git init`, create the root layout from `monorepo-structure.md` §1 (empty folders get a `.gitkeep`).
 2. Root `package.json`: `"private": true`, `packageManager: "pnpm@<latest>"`, `engines.node`, the root
-   scripts from `monorepo-structure.md` §4. Dev deps: `turbo`, `prettier`, `prettier-plugin-tailwindcss`,
+   scripts from `monorepo-structure.md` §4. Dev deps: `turbo`, `yaml` (design tokens script), `prettier`, `prettier-plugin-tailwindcss`,
    `husky`, `lint-staged`, `@commitlint/cli`, `@commitlint/config-conventional`.
 3. `pnpm-workspace.yaml` (`apps/*`, `packages/*`), `turbo.json` (tasks from `monorepo-structure.md` §4),
    `.nvmrc`, `.editorconfig`, `.gitattributes`, `.gitignore`, `.prettierrc`, `.prettierignore`,
@@ -182,7 +182,8 @@ in the browser; `pnpm test` and `pnpm test:e2e` pass.
 
 ## Phase 8 · Scripts, hooks, CI
 
-- `scripts/`: `check-structure`, `check-docs`, `check-docs-staged`, `new-feature` (+ `templates/feature/`),
+- `scripts/`: copy the library's `scripts/` folder as is, then copy `08-docs/feature-plan.template.md` and
+  `database-schema.template.md` into `scripts/templates/docs/`. It holds `check-structure`, `check-docs`, `check-docs-staged`, `new-feature` (+ `templates/`),
   `design-tokens`, `agent-post-edit` (`tooling.md` §5).
 - Add the docs check to `.husky/commit-msg`. `.claude/settings.json` registers `agent-post-edit` as a
   PostToolUse hook on Edit/Write.
