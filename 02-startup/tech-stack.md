@@ -1,6 +1,7 @@
 ---
 doc: tech-stack
 kind: rules            # rules = follow it | template = copy into project & fill | input = read for what to build
+copy-to: docs/guidelines/tech-stack.md
 applies-to: whole project
 read-when: before scaffolding, and before adding any dependency
 ---
