@@ -67,6 +67,7 @@ Full layout: `03-architecture/monorepo-structure.md`.
 | WebSockets | `@nestjs/websockets` + `socket.io`, with the Redis adapter when running more than one instance | `06-libraries/websockets.md` |
 | File storage | `StorageService` with `local` and `s3` drivers (`@aws-sdk/client-s3`, which works with S3 and MinIO) | `06-libraries/file-storage.md` |
 | Logging | `nestjs-pino` (JSON in prod, pretty output in dev) | `03-architecture/error-handling-logging.md` |
+| Error tracking | `@sentry/nestjs` + `@sentry/react` (optional, on when a DSN is set; Sentry or self-hosted GlitchTip) | `03-architecture/error-handling-logging.md` |
 | Health checks | `@nestjs/terminus` (`/health`: database, Redis) | `09-deployment/vm-deployment.md` |
 | Scheduling | `@nestjs/schedule` for simple crons; BullMQ repeatable jobs for anything that must survive restarts | `06-libraries/bullmq.md` |
 
