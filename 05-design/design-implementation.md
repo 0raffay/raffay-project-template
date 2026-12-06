@@ -148,13 +148,16 @@ or `leading-*` overrides.
 | `style={{ color: … }}` | a utility |
 | `left-*`, `right-*`, `ml-*`, `mr-*`, `pl-*`, `pr-*`, `text-left`, `text-right` | `start-*`, `end-*`, `ms-*`, `me-*`, `ps-*`, `pe-*`, `text-start`, `text-end` |
 | Hand-built controls when a shadcn component exists | the shadcn component |
+| Hand-written or pasted files in `components/ui/` | `pnpm dlx shadcn@latest add <name>` (check:structure) |
 
 Exceptions: charts may read `var(--chart-n)` in config objects, and the generator and theme files are excluded.
 
 ### shadcn/ui
 - `components.json`: `style: "new-york"`, `cssVariables: true`, `baseColor: "neutral"`, aliases pointing
   at `src/components/ui`, `src/lib/utils`, `src/hooks`.
-- After `pnpm dlx shadcn@latest add <component>`, the component is **our code** in `components/ui/`.
+- **Components get into `components/ui/` only through `pnpm dlx shadcn@latest add <component>`.** Never
+  write or paste one by hand. If the CLI fails, stop and ask (`libraries/shadcn-ui.md` §2).
+- After `add`, the component is **our code** in `components/ui/`.
   - **Allowed:** add or adjust `cva` variants to match the component specs in DESIGN.md §11
     (for example the Badge's `success`/`warning`/`info` variants, Button `lg` = 40px).
   - **Not allowed:** hardcoded colors, removing accessibility props, renaming exports.

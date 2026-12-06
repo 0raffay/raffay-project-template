@@ -27,12 +27,24 @@ to use for what** and the patterns we build on top.
 
 ## 2. Adding and changing components
 
-1. Check `components/ui/` first. Then the shadcn registry: `pnpm dlx shadcn@latest add <name>`.
+> **Non-negotiable: files in `components/ui/` come only from the shadcn CLI.** Never write a shadcn
+> component yourself: not from memory, not pasted from the shadcn website or docs, not "a simpler
+> version". If `pnpm dlx shadcn@latest add` fails (no network, registry error, prompt you can't answer),
+> **stop and ask**. Don't fall back to hand-writing it. Editing a component *after* the CLI added it
+> (step 2) is expected. `pnpm check:structure` fails on a `components/ui/` file whose name isn't a shadcn
+> component.
+
+1. Check `components/ui/` first. Then the shadcn registry: `pnpm dlx shadcn@latest add <name>` (several at
+   once: `add dialog sheet tabs`). Use the CLI's exact name. Let it install its npm dependencies and
+   hooks (`use-mobile` goes to `hooks/`).
 2. Review the generated file: adjust variants/sizes to DESIGN.md §11 with `cva`, tokens only.
 3. Commit the component as **our code**. Updating later: `pnpm dlx shadcn@latest add <name> --diff` (or
    re-add on a branch and compare), then re-apply our variants. Never blind-overwrite.
-4. A component that doesn't exist in shadcn: build it in `components/shared/` from Radix primitives /
-   existing ui parts, following the same API style (compound parts, `className` passthrough, `asChild`).
+4. A component that doesn't exist in shadcn: build it in `components/shared/` (never `components/ui/`)
+   from Radix primitives / existing ui parts, following the same API style (compound parts, `className`
+   passthrough, `asChild`).
+5. shadcn shipped a component that the check doesn't know yet: add it with the CLI as usual, then add its
+   name to `shadcnComponents` in `scripts/check.config.mjs`.
 
 ## 3. Patterns we build once (`components/shared/`)
 
@@ -97,3 +109,5 @@ use `user-event` (setup in `src/test/setup.ts` polyfills `hasPointerCapture`/`sc
 | Focus jumps to top after closing a dialog opened from a dropdown | trigger unmounted | open the dialog controlled, from state, after the menu closes |
 | Combobox slow with many options | rendering thousands of items | server search with debounce, or virtualize |
 | Component looks off-brand after `add` | default styles | adjust variants to DESIGN.md §11 before using it |
+| `shadcn add` fails or hangs | network, registry or an interactive prompt | run it with `--yes`; still failing → stop and ask, never hand-write the file |
+| `add` wants to overwrite a file we changed | component already exists | answer no; use `--diff` and port the changes (§2.3) |

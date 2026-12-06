@@ -101,7 +101,8 @@ Guide: `libraries/tanstack-form.md`.
 ### 10. Add a UI component or design token
 1. Need a new token or component pattern? Update `DESIGN.md` first → **stop and ask**.
 2. Token: `pnpm design:tokens` regenerates `theme.css`.
-3. shadcn component: `pnpm dlx shadcn@latest add <name>` → adjust it to DESIGN.md (only in `components/ui/`).
+3. shadcn component: **only** `pnpm dlx shadcn@latest add <name>`, never written or pasted by hand (CLI
+   fails → stop and ask) → adjust it to DESIGN.md §11 in `components/ui/`.
 4. Shared app component → `components/shared/` (used by 2+ features), otherwise in the feature.
 Guide: `design-implementation.md`, `libraries/shadcn-ui.md`.
 

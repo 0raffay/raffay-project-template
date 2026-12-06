@@ -40,6 +40,9 @@ src/env.ts             ONLY file that reads import.meta.env
   voice live there.
 - **Never:** hex/rgb colors, Tailwind palette classes (`bg-blue-500`), arbitrary values (`p-[13px]`),
   inline styles for design values, a hand-rolled control when a shadcn one exists.
+- **shadcn components come only from the CLI:** `pnpm dlx shadcn@latest add <name>`. Never write or paste
+  a file in `components/ui/` yourself. If the CLI fails, stop and ask. Edit the generated file afterwards
+  to match DESIGN.md. Non-shadcn components go in `components/shared/`.
 - Use semantic tokens (`bg-primary`, `text-muted-foreground`), `type-*` text utilities, logical properties
   (`ms-*`, `pe-*`). Details: `docs/guidelines/design-implementation.md`.
 - Every data screen has loading (skeleton), empty, error (with retry) and success states.

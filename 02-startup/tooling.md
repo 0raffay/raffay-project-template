@@ -120,7 +120,7 @@ Plain Node ESM, no build step, no dependencies beyond the root dev deps. Each pr
 
 | Script | Command | Does |
 |---|---|---|
-| `check-structure.mjs` | `pnpm check:structure` | folders and file suffixes match `backend-structure.md` / `frontend-structure.md` / `monorepo-structure.md`; feature slug exists in all four places |
+| `check-structure.mjs` | `pnpm check:structure` | folders and file suffixes match `backend-structure.md` / `frontend-structure.md` / `monorepo-structure.md`; feature slug exists in all four places; `components/ui/` holds only shadcn components (`shadcnComponents`) |
 | `check-docs.mjs` | `pnpm check:docs` | every feature has `feature-plan.md` + `database-schema.md`; §7 tables match the code (endpoints, jobs, env vars, pages, permissions) |
 | `check-docs-staged.mjs` | commit-msg hook | staged feature/migration/env changes come with doc changes or `[docs: none]` |
 | `new-feature.mjs` | `pnpm new:feature <slug> [--api] [--web] [--entity <name>] [--dry-run]` | scaffolds contracts, api, web and docs from `scripts/templates/` (feature code templates + the doc templates copied from the library); registers the module at the `// new-feature:imports` / `// new-feature:modules` markers in `app.module.ts` and exports from contracts `index.ts` |

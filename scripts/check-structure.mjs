@@ -100,6 +100,22 @@ if (isDir(P.webSrc)) {
     }
   }
 
+  // components/ui holds only what `shadcn add` creates (libraries/shadcn-ui.md §2).
+  const uiDir = join(P.webSrc, 'components', 'ui');
+  for (const file of walk(uiDir)) {
+    const name = basename(file);
+    const r = rel(file);
+    if (/\.test\.tsx?$/.test(name)) continue;
+    if (file !== join(uiDir, name)) {
+      report.error(r, 'components/ui/ has no subfolders', 'shadcn add writes flat files; compositions go in components/shared/');
+      continue;
+    }
+    if (!/\.tsx?$/.test(name) || !config.shadcnComponents.includes(stem(name))) {
+      report.error(r, 'not a shadcn component: components/ui/ only holds files created by `pnpm dlx shadcn@latest add <name>`',
+        'own components go in components/shared/ or the feature; a new shadcn component → add it with the CLI and list it in shadcnComponents in scripts/check.config.mjs');
+    }
+  }
+
   for (const slug of listDirs(P.webFeatures)) {
     const dir = join(P.webFeatures, slug);
     if (!isKebab(slug)) report.error(rel(dir), 'feature slugs are kebab-case');

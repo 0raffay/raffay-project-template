@@ -133,7 +133,7 @@ Be accurate: if something wasn't tested or a check was skipped, say so.
     "allow": [
       "Bash(pnpm check*)", "Bash(pnpm test*)", "Bash(pnpm lint*)", "Bash(pnpm typecheck*)",
       "Bash(pnpm --filter * test*)", "Bash(pnpm new:feature *)", "Bash(pnpm db:generate *)",
-      "Bash(pnpm design:tokens)", "Bash(git status*)", "Bash(git diff*)", "Bash(git log*)"
+      "Bash(pnpm design:tokens)", "Bash(pnpm dlx shadcn@latest add *)", "Bash(git status*)", "Bash(git diff*)", "Bash(git log*)"
     ],
     "deny": ["Bash(git push --force*)", "Bash(git push -f*)", "Read(./**/.env)", "Read(./deploy/.env)"]
   },

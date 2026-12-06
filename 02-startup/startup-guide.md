@@ -147,7 +147,8 @@ Swagger at `/api/docs` lists the auth and org endpoints.
    `@playwright/test`.
 3. `pnpm dlx shadcn@latest init`, then add the base components DESIGN.md uses (button, input, label, form
    pieces, dialog, sheet, dropdown-menu, select, tabs, table, card, badge, avatar, tooltip, skeleton, sonner,
-   sidebar, command, popover, calendar).
+   sidebar, command, popover, calendar), all in one `pnpm dlx shadcn@latest add …` call. Every file in
+   `components/ui/` comes from the CLI, never written by hand (`libraries/shadcn-ui.md` §2).
 4. `pnpm design:tokens` (or write `theme.css` by hand until the script exists) → `styles/globals.css`
    imports it (`design-implementation.md`).
 5. `lib/api` (axios client, `ApiError`, refresh interceptor, `error-messages.ts`), `lib/query-client.ts`,

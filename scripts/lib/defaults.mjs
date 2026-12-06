@@ -41,6 +41,21 @@ export default {
     apiSuffixes: ['.service.ts', '.keys.ts', '.api.ts', '.types.ts', '.handlers.ts', '.test.ts'],
   },
 
+  /**
+   * File names (without .tsx) allowed in apps/web/src/components/ui: the shadcn registry. Files there come
+   * only from `pnpm dlx shadcn@latest add` (docs/guidelines/libraries/shadcn-ui.md §2). When shadcn ships a
+   * new component, add it with the CLI and extend this list in scripts/check.config.mjs.
+   */
+  shadcnComponents: [
+    'accordion', 'alert', 'alert-dialog', 'aspect-ratio', 'avatar', 'badge', 'breadcrumb', 'button',
+    'button-group', 'calendar', 'card', 'carousel', 'chart', 'checkbox', 'collapsible', 'combobox', 'command',
+    'context-menu', 'dialog', 'drawer', 'dropdown-menu', 'empty', 'field', 'form', 'hover-card', 'input',
+    'input-group', 'input-otp', 'item', 'kbd', 'label', 'menubar', 'native-select', 'navigation-menu',
+    'pagination', 'popover', 'progress', 'radio-group', 'resizable', 'scroll-area', 'select', 'separator',
+    'sheet', 'sidebar', 'skeleton', 'slider', 'sonner', 'spinner', 'switch', 'table', 'tabs', 'textarea',
+    'toast', 'toaster', 'toggle', 'toggle-group', 'tooltip',
+  ],
+
   contracts: {
     suffixes: ['.schemas.ts', '.enums.ts', '.routes.ts', '.events.ts', '.test.ts'],
   },

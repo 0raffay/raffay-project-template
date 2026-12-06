@@ -41,7 +41,7 @@ apps/web/
 │   │   └── <slug>/
 │   │
 │   ├── components/
-│   │   ├── ui/                      shadcn/ui primitives (owned code; see design-implementation.md)
+│   │   ├── ui/                      shadcn/ui primitives, added ONLY via `shadcn add` (never hand-written)
 │   │   ├── shared/                  components reused by 2+ features (data-table, empty-state, page-header…)
 │   │   ├── form/                    TanStack Form app hook + field components (see libraries/tanstack-form.md)
 │   │   └── layout/                  app-sidebar, top-bar, marketing-nav, marketing-footer, logo, user-menu
